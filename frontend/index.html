@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini Social Wall</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+  <body>
+    <div class="ambient"></div>
+    <section class="login-screen" id="login-screen">
+      <div class="login-card">
+        <p class="eyebrow">Mini Social Wall</p>
+        <h1>Welcome back</h1>
+        <p class="tag">Sign in with your Basic Auth credentials to continue.</p>
+        <form id="login-form">
+          <label>
+            <span>Username</span>
+            <input id="login-user" type="text" placeholder="admin" required />
+          </label>
+          <label>
+            <span>Password</span>
+            <input id="login-pass" type="password" placeholder="admin" required />
+          </label>
+          <p>
+          <button type="submit">Sign in</button>
+          </p>
+          <p id="login-error" class="tag"></p>
+        </form>
+      </div>
+    </section>
+
+    <div class="wall-screen" id="wall-screen" hidden>
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Mini Social Wall</p>
+          <h1>Share the spark. Watch it spread.</h1>
+        </div>
+        <div class="stats">
+          <span id="post-count">0 posts</span>
+          <span id="like-count">0 likes</span>
+          <button id="logout-btn" class="ghost">Logout</button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="composer">
+          <h2>Create a post</h2>
+          <div class="auth-panel">
+            <p class="eyebrow">Signed in</p>
+            <p class="tag" id="auth-display">admin</p>
+          </div>
+          <form id="post-form">
+            <label>
+              <span>Username</span>
+              <input type="text" name="username" placeholder="@you" required />
+            </label>
+            <label>
+              <span>Update</span>
+              <textarea name="text" rows="3" placeholder="What are you working on?" required></textarea>
+            </label>
+            <label class="file-input">
+              <span>Image (optional)</span>
+              <input type="file" name="image" accept="image/*" />
+            </label>
+            <button type="submit">Post update</button>
+          </form>
+        </section>
+
+        <section class="feed">
+          <div class="feed-header">
+            <h2>Live feed</h2>
+            <input id="search" type="search" placeholder="Search posts" />
+          </div>
+          <div id="feed-list" class="feed-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="post-modal" class="modal">
+      <div class="modal-card">
+        <button class="modal-close" id="modal-close" aria-label="Close">×</button>
+        <div id="modal-content"></div>
+      </div>
+    </dialog>
+
+    <script type="module" src="./pages/index.js"></script>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+flowchart LR
+  subgraph Frontend
+    A[Feed Page]
+    B[Create Post Form]
+    C[Post Detail Modal]
+  end
+
+  subgraph API
+    D[GET /posts]
+    E[POST /posts]
+    F[POST /posts/:id/like]
+    G[POST /posts/:id/comment]
+    H[GET /posts/:id/comments]
+    K[PUT /posts/:id]
+    L[DELETE /posts/:id]
+  end
+
+  subgraph Database
+    I[(posts)]
+    J[(comments)]
+  end
+
+  A --> D
+  B --> E
+  A --> F
+  C --> G
+  C --> H
+  A --> K
+  A --> L
+
+  D --> I
+  E --> I
+  F --> I
+  G --> J
+  H --> J
+  K --> I
+  L --> I
+  J --> I
